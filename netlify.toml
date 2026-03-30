@@ -1,0 +1,13 @@
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Prevent clickjacking (don't allow other sites to frame this site)
+    X-Frame-Options = "DENY"
+    # Basic protection against old XSS attacks
+    X-XSS-Protection = "1; mode=block"
+    # Prevent MIME-type sniffing (forces browsers to respect Content-Type)
+    X-Content-Type-Options = "nosniff"
+    # Force HTTPS explicitly
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    # Improve privacy by hiding full referrer URLs
+    Referrer-Policy = "strict-origin-when-cross-origin"
